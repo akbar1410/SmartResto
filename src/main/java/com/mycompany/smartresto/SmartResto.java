@@ -1,112 +1,28 @@
 package com.mycompany.smartresto;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class SmartResto {
 
-    public static void cariMenu(String nama, ArrayList<MenuResto> daftar) throws MenuTidakDitemukanException {
-        System.out.println("\n--------------------------------------------------");
-        System.out.println(" Hasil Pencarian Nama: '" + nama + "'");
-        System.out.println("--------------------------------------------------");
-        boolean ditemukan = false;
-
-        for (int i = 0; i < daftar.size(); i++) {
-            MenuResto item = daftar.get(i);
-            if (item.getNama().equalsIgnoreCase(nama)) {
-                System.out.print(">> ");
-                item.tampilkanInfo();
-                simulasiProsesLayanan(item);
-                ditemukan = true;
-            }
-        }
-
-        if (!ditemukan) {
-            throw new MenuTidakDitemukanException("Menu dengan nama '" + nama + "' tidak ditemukan di daftar menu.");
-        }
-    }
-
-    public static void cariMenu(String kategori, boolean isKategori, ArrayList<MenuResto> daftar)
-            throws MenuTidakDitemukanException {
-        System.out.println("\n--------------------------------------------------");
-        System.out.println(" Hasil Pencarian Kategori: '" + kategori + "'");
-        System.out.println("--------------------------------------------------");
-        boolean ditemukan = false;
-
-        for (int i = 0; i < daftar.size(); i++) {
-            MenuResto item = daftar.get(i);
-            if (item.getKategori().equalsIgnoreCase(kategori)) {
-                System.out.print(">> ");
-                item.tampilkanInfo();
-                simulasiProsesLayanan(item);
-                ditemukan = true;
-            }
-        }
-
-        if (!ditemukan) {
-            throw new MenuTidakDitemukanException("Menu pada kategori '" + kategori + "' tidak ditemukan.");
-        }
-    }
-
-    public static void cariMenu(double hargaMaksimal, ArrayList<MenuResto> daftar)
-            throws MenuTidakDitemukanException {
-        if (hargaMaksimal < 0) {
-            throw new MenuTidakDitemukanException("Batas harga maksimal tidak boleh negatif!");
-        }
-
-        System.out.println("\n--------------------------------------------------");
-        System.out.printf(" Hasil Pencarian Menu <= Rp%.0f%n", hargaMaksimal);
-        System.out.println("--------------------------------------------------");
-        boolean ditemukan = false;
-
-        for (int i = 0; i < daftar.size(); i++) {
-            MenuResto item = daftar.get(i);
-            if (item.getHarga() <= hargaMaksimal) {
-                System.out.print(">> ");
-                item.tampilkanInfo();
-                ditemukan = true;
-            }
-        }
-
-        if (!ditemukan) {
-            throw new MenuTidakDitemukanException(
-                    String.format("Tidak ada menu dengan harga <= Rp%.0f.", hargaMaksimal));
-        }
-    }
-
-    public static void simulasiProsesLayanan(MenuResto item) {
-        item.penyajian();
-
-        if (item instanceof DapatDipesan) {
-            DapatDipesan itemPesan = (DapatDipesan) item;
-            itemPesan.prosesPesanan();
-        }
-
-        if (item instanceof DapatDinilai) {
-            DapatDinilai itemRating = (DapatDinilai) item;
-            itemRating.beriRating(5);
-        }
-    }
-
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        ArrayList<MenuResto> daftarMenu = new ArrayList<>();
-        HashMap<String, String> dataPelanggan = new HashMap<>();
+        Restoran smartResto = new Restoran("SmartResto Nusantara");
+        smartResto.bukaRestoran();
+
         boolean isRunning = true;
 
         try {
-            daftarMenu.add(new Makanan("Nasi Goreng Spesial", "Utama", 25000, true));
-            daftarMenu.add(new Makanan("Ayam Bakar Madu", "Utama", 30000, false));
-            daftarMenu.add(new Minuman("Es Teh Manis", "Minuman", 5000, "Large"));
-            daftarMenu.add(new Minuman("Jus Alpukat", "Minuman", 15000, "Medium"));
-            daftarMenu.add(new Dessert("Blueberry Cheesecake", "Dessert", 28000, true));
+            smartResto.tambahMenu(new Makanan("Nasi Goreng Spesial", "Utama", 25000, true));
+            smartResto.tambahMenu(new Makanan("Ayam Bakar Madu", "Utama", 30000, false));
+            smartResto.tambahMenu(new Minuman("Es Teh Manis", "Minuman", 5000, "Large"));
+            smartResto.tambahMenu(new Minuman("Jus Alpukat", "Minuman", 15000, "Medium"));
+            smartResto.tambahMenu(new Dessert("Blueberry Cheesecake", "Dessert", 28000, true));
 
-            dataPelanggan.put("PLG001", "Raka Pratama");
-            dataPelanggan.put("PLG002", "Nadia Putri");
-            dataPelanggan.put("PLG003", "Dimas Saputra");
+            smartResto.tambahPelanggan(new Pelanggan("PLG001", "Raka Pratama"));
+            smartResto.tambahPelanggan(new Pelanggan("PLG002", "Nadia Putri"));
+            smartResto.tambahPelanggan(new Pelanggan("PLG003", "Dimas Saputra"));
         } catch (Exception e) {
             System.out.println("[ERROR INISIALISASI] " + e.getMessage());
         }
@@ -117,14 +33,15 @@ public class SmartResto {
             System.out.println("==================================================");
             System.out.println(" [1] Tambah Menu Baru");
             System.out.println(" [2] Daftar Seluruh Menu & Polimorfisme");
-            System.out.println(" [3] Cari Menu (Custom Exception: Nama / Kategori / Max Harga)");
+            System.out.println(" [3] Cari Menu (Nama / Kategori / Max Harga)");
             System.out.println(" [4] Filter Kategori Menu (instanceof)");
             System.out.println(" [5] Pembaruan Harga Menu");
             System.out.println(" [6] Laporan & Penjualan Resto");
-            System.out.println(" [7] Kelola Pelanggan Member (HashMap)");
-            System.out.println(" [8] Keluar");
+            System.out.println(" [7] Kelola Pelanggan Member (Aggregation)");
+            System.out.println(" [8] Pemesanan Menu Pelanggan (Association)");
+            System.out.println(" [9] Keluar");
             System.out.println("==================================================");
-            System.out.print("Pilih Menu Opsi (1-8): ");
+            System.out.print("Pilih Menu Opsi (1-9): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -156,36 +73,22 @@ public class SmartResto {
                             System.out.print("Pedas (true/false)      : ");
                             boolean pedas = scanner.nextBoolean();
                             scanner.nextLine();
-                            daftarMenu.add(new Makanan(nama, kategori, harga, pedas));
+                            smartResto.tambahMenu(new Makanan(nama, kategori, harga, pedas));
                         } else if (jenis == 2) {
                             System.out.print("Ukuran (Small/Medium/Large): ");
                             String ukuran = scanner.nextLine();
-                            daftarMenu.add(new Minuman(nama, kategori, harga, ukuran));
+                            smartResto.tambahMenu(new Minuman(nama, kategori, harga, ukuran));
                         } else {
                             System.out.print("Manis Dingin (true/false): ");
                             boolean dingin = scanner.nextBoolean();
                             scanner.nextLine();
-                            daftarMenu.add(new Dessert(nama, kategori, harga, dingin));
+                            smartResto.tambahMenu(new Dessert(nama, kategori, harga, dingin));
                         }
-
-                        System.out.println("[+] SUKSES: Menu baru berhasil ditambahkan. (Total Menu: "
-                                + daftarMenu.size() + ")");
                     }
 
                     case 2 -> {
                         System.out.println("\n>>> DAFTAR MENU RESTO & SIMULASI POLIMORFISME <<<");
-                        if (daftarMenu.isEmpty()) {
-                            System.out.println("[-] Belum ada menu yang tersimpan.");
-                        } else {
-                            for (int i = 0; i < daftarMenu.size(); i++) {
-                                System.out.print((i + 1) + ". ");
-                                daftarMenu.get(i).tampilkanInfo();
-                                simulasiProsesLayanan(daftarMenu.get(i));
-                                System.out.println();
-                            }
-                        }
-                        System.out.println("--------------------------------------------------");
-                        System.out.println("* Total Item Menu Berhasil Dibuat: " + MenuResto.totalMenuBerhasilDibuat);
+                        smartResto.lihatSemuaMenu();
                     }
 
                     case 3 -> {
@@ -200,17 +103,15 @@ public class SmartResto {
                         try {
                             if (modeCari == 1) {
                                 System.out.print("Masukkan Nama Menu: ");
-                                String namaCari = scanner.nextLine();
-                                cariMenu(namaCari, daftarMenu);
+                                smartResto.cariMenu(scanner.nextLine());
                             } else if (modeCari == 2) {
                                 System.out.print("Masukkan Kategori Menu: ");
-                                String katCari = scanner.nextLine();
-                                cariMenu(katCari, true, daftarMenu);
+                                smartResto.cariMenu(scanner.nextLine(), true);
                             } else if (modeCari == 3) {
                                 System.out.print("Masukkan Batas Harga Maksimal (Rp): ");
                                 double maxHarga = scanner.nextDouble();
                                 scanner.nextLine();
-                                cariMenu(maxHarga, daftarMenu);
+                                smartResto.cariMenu(maxHarga);
                             } else {
                                 System.out.println("[-] Pilihan metode cari tidak valid.");
                             }
@@ -230,82 +131,34 @@ public class SmartResto {
                         int filter = scanner.nextInt();
                         scanner.nextLine();
 
-                        System.out.println("\n--- Hasil Filter ---");
-                        boolean ada = false;
-                        for (int i = 0; i < daftarMenu.size(); i++) {
-                            MenuResto item = daftarMenu.get(i);
-                            if (filter == 1 && item instanceof Makanan) {
-                                item.tampilkanInfo();
-                                ada = true;
-                            } else if (filter == 2 && item instanceof Minuman) {
-                                item.tampilkanInfo();
-                                ada = true;
-                            } else if (filter == 3 && item instanceof Dessert) {
-                                item.tampilkanInfo();
-                                ada = true;
-                            }
-                        }
-                        if (!ada) {
-                            System.out.println("[-] Menu dalam jenis ini tidak ditemukan.");
-                        }
+                        smartResto.filterKategori(filter);
                     }
 
                     case 5 -> {
                         System.out.println("\n>>> EDIT HARGA MENU <<<");
-                        if (daftarMenu.isEmpty()) {
+                        if (smartResto.getJumlahMenu() == 0) {
                             System.out.println("[-] Belum ada menu untuk diubah harganya.");
                             break;
                         }
-                        for (int i = 0; i < daftarMenu.size(); i++) {
-                            System.out.printf("%d. %-18s - Rp%.0f%n",
-                                    (i + 1), daftarMenu.get(i).getNama(), daftarMenu.get(i).getHarga());
-                        }
+                        smartResto.tampilkanDaftarHarga();
                         System.out.print("Pilih nomor menu: ");
                         int noMenu = scanner.nextInt();
                         scanner.nextLine();
 
-                        if (noMenu > 0 && noMenu <= daftarMenu.size()) {
-                            System.out.print("Masukkan Harga Baru (Rp): ");
-                            double hargaBaru = scanner.nextDouble();
-                            scanner.nextLine();
+                        System.out.print("Masukkan Harga Baru (Rp): ");
+                        double hargaBaru = scanner.nextDouble();
+                        scanner.nextLine();
 
-                            daftarMenu.get(noMenu - 1).setHarga(hargaBaru);
-                            System.out.println("[+] SUKSES: Harga menu berhasil diperbarui.");
-                        } else {
-                            System.out.println("[-] Nomor menu tidak ditemukan!");
-                        }
+                        smartResto.perbaruiHargaMenu(noMenu - 1, hargaBaru);
                     }
 
                     case 6 -> {
                         System.out.println("\n>>> LAPORAN RESTO <<<");
-                        if (daftarMenu.isEmpty()) {
-                            System.out.println("[-] Tidak ada data menu.");
-                        } else {
-                            double totalHarga = 0;
-                            MenuResto termahal = daftarMenu.get(0);
-                            MenuResto termurah = daftarMenu.get(0);
-
-                            for (int i = 0; i < daftarMenu.size(); i++) {
-                                MenuResto item = daftarMenu.get(i);
-                                double harga = item.getHarga();
-                                totalHarga += harga;
-                                if (harga > termahal.getHarga()) termahal = item;
-                                if (harga < termurah.getHarga()) termurah = item;
-                            }
-
-                            System.out.println("--------------------------------------------------");
-                            System.out.printf(" Total Menu Tersimpan    : %d Item%n", daftarMenu.size());
-                            System.out.printf(" Total Harga Seluruh Menu: Rp%.0f%n", totalHarga);
-                            System.out.printf(" Rata-rata Harga Menu    : Rp%.0f%n", (totalHarga / daftarMenu.size()));
-                            System.out.println("--------------------------------------------------");
-                            System.out.printf(" [+] Menu Termahal : %s (Rp%.0f)%n", termahal.getNama(), termahal.getHarga());
-                            System.out.printf(" [+] Menu Termurah : %s (Rp%.0f)%n", termurah.getNama(), termurah.getHarga());
-                            System.out.println("--------------------------------------------------");
-                        }
+                        smartResto.tampilkanLaporan();
                     }
 
                     case 7 -> {
-                        System.out.println("\n>>> KELOLA PELANGGAN MEMBER (HASHMAP) <<<");
+                        System.out.println("\n>>> KELOLA PELANGGAN MEMBER (AGGREGATION) <<<");
                         System.out.println("1. Tambah Pelanggan Baru");
                         System.out.println("2. Cari Pelanggan via ID");
                         System.out.println("3. Tampilkan Semua Pelanggan");
@@ -314,44 +167,55 @@ public class SmartResto {
                         scanner.nextLine();
 
                         if (menuPelanggan == 1) {
-                            System.out.print("Masukkan ID Pelanggan (Key) : ");
-                            String id = scanner.nextLine().trim();
-                            System.out.print("Masukkan Nama Pelanggan (Value): ");
-                            String nama = scanner.nextLine().trim();
-
-                            if (id.isEmpty() || nama.isEmpty()) {
-                                throw new Exception("ID dan Nama pelanggan tidak boleh kosong!");
-                            }
-
-                            dataPelanggan.put(id, nama);
-                            System.out.println("[+] Berhasil menyimpan data pelanggan!");
+                            System.out.print("Masukkan ID Pelanggan   : ");
+                            String id = scanner.nextLine();
+                            System.out.print("Masukkan Nama Pelanggan : ");
+                            String nama = scanner.nextLine();
+                            smartResto.tambahPelanggan(new Pelanggan(id, nama));
                         } else if (menuPelanggan == 2) {
                             System.out.print("Masukkan ID Pelanggan yang dicari: ");
-                            String cariId = scanner.nextLine().trim();
-
-                            if (dataPelanggan.containsKey(cariId)) {
-                                System.out.println("[+] Ditemukan! Nama Pelanggan: " + dataPelanggan.get(cariId));
-                            } else {
-                                System.out.println("[-] Pelanggan dengan ID '" + cariId + "' tidak terdaftar.");
-                            }
+                            smartResto.cariPelanggan(scanner.nextLine().trim());
                         } else if (menuPelanggan == 3) {
-                            System.out.println("Total Pelanggan Terdaftar: " + dataPelanggan.size());
-                            for (String keyId : dataPelanggan.keySet()) {
-                                System.out.println("- ID: " + keyId + " | Nama: " + dataPelanggan.get(keyId));
-                            }
+                            smartResto.lihatSemuaPelanggan();
                         } else {
                             System.out.println("[-] Pilihan menu pelanggan tidak valid.");
                         }
                     }
 
                     case 8 -> {
+                        System.out.println("\n>>> PEMESANAN MENU PELANGGAN (ASSOCIATION) <<<");
+                        System.out.print("Masukkan ID Pelanggan Pemesan: ");
+                        String inputId = scanner.nextLine().trim();
+
+                        Pelanggan pemesan = smartResto.getPelanggan(inputId);
+
+                        if (pemesan == null) {
+                            System.out.println("[-] Gagal: Pelanggan belum terdaftar!");
+                        } else if (smartResto.getJumlahMenu() == 0) {
+                            System.out.println("[-] Gagal: Belum ada menu yang tersedia.");
+                        } else {
+                            smartResto.lihatSemuaMenu();
+                            System.out.print("Pilih Nomor Menu yang Ingin Dipesan: ");
+                            int noMenu = scanner.nextInt() - 1;
+                            scanner.nextLine();
+
+                            if (noMenu >= 0 && noMenu < smartResto.getJumlahMenu()) {
+                                MenuResto itemPesanan = smartResto.getMenuInt(noMenu);
+                                TransaksiPesanan.prosesPesananMenu(pemesan, itemPesanan);
+                            } else {
+                                System.out.println("[-] Nomor menu tidak valid!");
+                            }
+                        }
+                    }
+
+                    case 9 -> {
                         System.out.println("\n==================================================");
                         System.out.println(" TERIMA KASIH TELAH MENGGUNAKAN SMARTRESTO SYSTEM");
                         System.out.println("==================================================");
                         isRunning = false;
                     }
 
-                    default -> System.out.println("[-] Opsi menu tidak valid (pilih 1-8).");
+                    default -> System.out.println("[-] Opsi menu tidak valid (pilih 1-9).");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("\n[!] ERROR INPUT: Masukkan harus berupa tipe data yang sesuai (misal: angka)!");
