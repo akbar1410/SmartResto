@@ -3,7 +3,7 @@ package com.mycompany.smartresto;
 public class Dessert extends MenuResto implements DapatDinilai {
     private boolean manisDingin;
 
-    public Dessert(String nama, String kategori, double harga, boolean manisDingin) {
+    public Dessert(String nama, String kategori, double harga, boolean manisDingin) throws Exception {
         super(nama, kategori, harga);
         this.manisDingin = manisDingin;
     }

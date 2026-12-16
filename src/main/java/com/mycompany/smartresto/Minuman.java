@@ -3,17 +3,23 @@ package com.mycompany.smartresto;
 public class Minuman extends MenuResto implements DapatDipesan {
     private String ukuran;
 
-    public Minuman(String nama, String kategori, double harga, String ukuran) {
+    public Minuman(String nama, String kategori, double harga, String ukuran) throws Exception {
         super(nama, kategori, harga);
-        this.ukuran = ukuran;
+        if (ukuran == null || ukuran.trim().isEmpty()) {
+            throw new Exception("Ukuran minuman tidak boleh kosong!");
+        }
+        this.ukuran = ukuran.trim();
     }
 
     public String getUkuran() {
         return this.ukuran;
     }
 
-    public void setUkuran(String ukuran) {
-        this.ukuran = ukuran;
+    public void setUkuran(String ukuran) throws Exception {
+        if (ukuran == null || ukuran.trim().isEmpty()) {
+            throw new Exception("Ukuran minuman tidak boleh kosong!");
+        }
+        this.ukuran = ukuran.trim();
     }
 
     @Override
