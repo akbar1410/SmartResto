@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="660.0" prefWidth="1040.0" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.smartresto.DashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #0F172A;">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;" text="SMARTRESTO WAY KANAN — MANAJEMEN MENU, PELANGGAN &amp; PESANAN (MODUL 14)" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblPetugasAktif" style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="Kasir: admin" />
+                <Button onAction="#handleLogout" style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="1. Kelola Menu Restoran">
+                    <content>
+                        <HBox spacing="16.0" style="-fx-background-color: #F8FAFC;">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <VBox prefWidth="370.0" spacing="7.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Form Tambah Menu Baru" />
+                                        <Label style="-fx-font-weight: bold;" text="Jenis Hidangan:" />
+                                        <HBox spacing="12.0">
+                                            <children>
+                                                <RadioButton fx:id="rbMakanan" selected="true" text="Makanan">
+                                                    <toggleGroup>
+                                                        <ToggleGroup fx:id="tgJenisMenu" />
+                                                    </toggleGroup>
+                                                </RadioButton>
+                                                <RadioButton fx:id="rbMinuman" text="Minuman" toggleGroup="$tgJenisMenu" />
+                                                <RadioButton fx:id="rbDessert" text="Dessert" toggleGroup="$tgJenisMenu" />
+                                            </children>
+                                        </HBox>
+                                        <Label style="-fx-font-weight: bold;" text="Nama Menu:" />
+                                        <TextField fx:id="tfNamaMenu" promptText="Contoh: Ayam Bakar Madu" />
+                                        <Label fx:id="lblErrNama" style="-fx-text-fill: #DC2626; -fx-font-size: 11px;" text="" />
+                                        <Label style="-fx-font-weight: bold;" text="Kategori Sajian:" />
+                                        <ComboBox fx:id="cbKategoriSajian" maxWidth="1.7976931348623157E308" promptText="Pilih Kategori Sajian" />
+                                        <Label fx:id="lblErrKategori" style="-fx-text-fill: #DC2626; -fx-font-size: 11px;" text="" />
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-weight: bold;" text="Harga (Rp):" />
+                                                        <TextField fx:id="tfHargaMenu" promptText="Contoh: 25000" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-weight: bold;" text="Varian / Suhu:" />
+                                                        <TextField fx:id="tfVarianMenu" promptText="Dingin / Panas / Pedas" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="lblErrHarga" style="-fx-text-fill: #DC2626; -fx-font-size: 11px;" text="" />
+                                        <Label style="-fx-font-weight: bold;" text="Tanggal Rilis Menu:" />
+                                        <DatePicker fx:id="dpTanggalMenu" maxWidth="1.7976931348623157E308" />
+                                        <Label style="-fx-font-weight: bold;" text="Catatan Penyajian:" />
+                                        <TextArea fx:id="taCatatanMenu" prefRowCount="2" promptText="Contoh: Disajikan hangat dengan sambal terasi" />
+                                        <CheckBox fx:id="chkRekomendasi" selected="true" text="Menu Rekomendasi / Spesial Chef" />
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button onAction="#handleSimpanMenu" style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan Menu" />
+                                                <Button onAction="#handleResetFormMenu" style="-fx-background-color: #64748B; -fx-text-fill: white;" text="Reset Form" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Daftar Menu Restoran (Double-Click untuk Detail)" />
+                                        <TextField fx:id="tfCariMenu" onKeyReleased="#handleFilterMenu" promptText="Ketik nama atau kategori menu untuk filter langsung (KeyEvent)..." />
+                                        <ListView fx:id="lvDaftarMenu" onMouseClicked="#handleDoubleClickMenu" VBox.vgrow="ALWAYS" />
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button onAction="#handleUbahHargaDialog" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold;" text="Ubah Harga (Dialog)" />
+                                                <Button onAction="#handleHapusMenu" style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Hapus Terpilih" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </content>
+                </Tab>
+                <Tab text="2. Registrasi Pelanggan">
+                    <content>
+                        <HBox spacing="16.0" style="-fx-background-color: #F8FAFC;">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <VBox prefWidth="370.0" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Tambah Data Pelanggan" />
+                                        <Label style="-fx-font-weight: bold;" text="ID Pelanggan:" />
+                                        <TextField fx:id="tfIdPelanggan" promptText="Contoh: PLG-01" />
+                                        <Label style="-fx-font-weight: bold;" text="Nama Lengkap:" />
+                                        <TextField fx:id="tfNamaPelanggan" promptText="Contoh: Akbar Rido Novanda" />
+                                        <Label style="-fx-font-weight: bold;" text="Nomor Meja / Telepon:" />
+                                        <TextField fx:id="tfKontakPelanggan" onKeyPressed="#handleEnterPelanggan" promptText="Contoh: Meja 05 / 0812xxxx" />
+                                        <Button onAction="#handleTambahPelanggan" style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan Pelanggan" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Daftar Pelanggan Terdaftar" />
+                                        <ListView fx:id="lvPelanggan" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </content>
+                </Tab>
+                <Tab text="3. Transaksi Pesanan &amp; Log">
+                    <content>
+                        <VBox spacing="12.0" style="-fx-background-color: #F8FAFC;">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="BOTTOM_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;">
+                                    <children>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold;" text="Pilih Pelanggan:" />
+                                                <ComboBox fx:id="cbPilihPelanggan" prefWidth="230.0" promptText="Pilih Pelanggan" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold;" text="Pilih Menu:" />
+                                                <ComboBox fx:id="cbPilihMenu" prefWidth="230.0" promptText="Pilih Menu" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold;" text="Jumlah Porsi:" />
+                                                <TextField fx:id="tfJumlahPorsi" prefWidth="100.0" promptText="Contoh: 2" />
+                                            </children>
+                                        </VBox>
+                                        <Button onAction="#handleProsesPesanan" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold;" text="Proses Pesanan &amp; Catat Log" />
+                                        <Button onAction="#handleSimpanBiner" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan State (.dat)" />
+                                    </children>
+                                </HBox>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Riwayat Log Transaksi Restoran (log_transaksi_resto.txt):" />
+                                <TextArea fx:id="taLogTransaksi" editable="false" VBox.vgrow="ALWAYS" />
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #E2E8F0; -fx-border-color: #CBD5E1; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblStatusBar" style="-fx-text-fill: #1E293B;" text="Siap digunakan. Tekan Ctrl+S kapan saja untuk menyimpan data." />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblStatistik" style="-fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Menu: 0 | Pelanggan: 0" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
