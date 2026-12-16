@@ -1,5 +1,6 @@
 package com.mycompany.smartresto;
 
+import java.io.File;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -12,19 +13,24 @@ public class SmartResto {
         smartResto.bukaRestoran();
 
         boolean isRunning = true;
+        File fileData = new File("data_smartresto.dat");
 
-        try {
-            smartResto.tambahMenu(new Makanan("Nasi Goreng Spesial", "Utama", 25000, true));
-            smartResto.tambahMenu(new Makanan("Ayam Bakar Madu", "Utama", 30000, false));
-            smartResto.tambahMenu(new Minuman("Es Teh Manis", "Minuman", 5000, "Large"));
-            smartResto.tambahMenu(new Minuman("Jus Alpukat", "Minuman", 15000, "Medium"));
-            smartResto.tambahMenu(new Dessert("Blueberry Cheesecake", "Dessert", 28000, true));
+        if (fileData.exists()) {
+            smartResto.muatDataDariFile();
+        } else {
+            try {
+                smartResto.tambahMenu(new Makanan("Nasi Goreng Spesial", "Utama", 25000, true));
+                smartResto.tambahMenu(new Makanan("Ayam Bakar Madu", "Utama", 30000, false));
+                smartResto.tambahMenu(new Minuman("Es Teh Manis", "Minuman", 5000, "Large"));
+                smartResto.tambahMenu(new Minuman("Jus Alpukat", "Minuman", 15000, "Medium"));
+                smartResto.tambahMenu(new Dessert("Blueberry Cheesecake", "Dessert", 28000, true));
 
-            smartResto.tambahPelanggan(new Pelanggan("PLG001", "Raka Pratama"));
-            smartResto.tambahPelanggan(new Pelanggan("PLG002", "Nadia Putri"));
-            smartResto.tambahPelanggan(new Pelanggan("PLG003", "Dimas Saputra"));
-        } catch (Exception e) {
-            System.out.println("[ERROR INISIALISASI] " + e.getMessage());
+                smartResto.tambahPelanggan(new Pelanggan("PLG001", "Raka Pratama"));
+                smartResto.tambahPelanggan(new Pelanggan("PLG002", "Nadia Putri"));
+                smartResto.tambahPelanggan(new Pelanggan("PLG003", "Dimas Saputra"));
+            } catch (Exception e) {
+                System.out.println("[ERROR INISIALISASI] " + e.getMessage());
+            }
         }
 
         while (isRunning) {
@@ -38,10 +44,11 @@ public class SmartResto {
             System.out.println(" [5] Pembaruan Harga Menu");
             System.out.println(" [6] Laporan & Penjualan Resto");
             System.out.println(" [7] Kelola Pelanggan Member (Aggregation)");
-            System.out.println(" [8] Pemesanan Menu Pelanggan (Association)");
-            System.out.println(" [9] Keluar");
+            System.out.println(" [8] Pemesanan Menu Pelanggan (Association & Log)");
+            System.out.println(" [9] Baca File Log Transaksi (File I/O)");
+            System.out.println(" [10] Simpan & Keluar (Serialization)");
             System.out.println("==================================================");
-            System.out.print("Pilih Menu Opsi (1-9): ");
+            System.out.print("Pilih Menu Opsi (1-10): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -208,14 +215,18 @@ public class SmartResto {
                         }
                     }
 
-                    case 9 -> {
-                        System.out.println("\n==================================================");
+                    case 9 -> smartResto.bacaLogTransaksi();
+
+                    case 10 -> {
+                        System.out.println("\nMenyimpan data sesi ke penyimpanan...");
+                        smartResto.simpanDataKeFile();
+                        System.out.println("==================================================");
                         System.out.println(" TERIMA KASIH TELAH MENGGUNAKAN SMARTRESTO SYSTEM");
                         System.out.println("==================================================");
                         isRunning = false;
                     }
 
-                    default -> System.out.println("[-] Opsi menu tidak valid (pilih 1-9).");
+                    default -> System.out.println("[-] Opsi menu tidak valid (pilih 1-10).");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("\n[!] ERROR INPUT: Masukkan harus berupa tipe data yang sesuai (misal: angka)!");

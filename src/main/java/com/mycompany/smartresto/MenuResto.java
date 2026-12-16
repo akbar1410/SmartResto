@@ -1,6 +1,10 @@
 package com.mycompany.smartresto;
 
-public abstract class MenuResto {
+import java.io.Serializable;
+
+public abstract class MenuResto implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nama;
     private String kategori;
     private double harga;
