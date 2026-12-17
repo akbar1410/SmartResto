@@ -1,4 +1,4 @@
-package com.mycompany.smartresto;
+package com.mycompany.smartresto.model;
 
 public class MenuTidakDitemukanException extends Exception {
     public MenuTidakDitemukanException(String message) {

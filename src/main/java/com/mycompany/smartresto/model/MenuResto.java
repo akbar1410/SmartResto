@@ -1,4 +1,4 @@
-package com.mycompany.smartresto;
+package com.mycompany.smartresto.model;
 
 import java.io.Serializable;
 

@@ -18,14 +18,14 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="660.0" prefWidth="1040.0" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.smartresto.DashboardController">
+<BorderPane prefHeight="660.0" prefWidth="1040.0" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.smartresto.controller.DashboardController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #0F172A;">
             <padding>
                 <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
             </padding>
             <children>
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;" text="SMARTRESTO WAY KANAN — MANAJEMEN MENU, PELANGGAN &amp; PESANAN (MODUL 14)" />
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;" text="SMARTRESTO WAY KANAN — MANAJEMEN MENU, PELANGGAN &amp; PESANAN (MODUL 15 MVC)" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="lblPetugasAktif" style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="Kasir: admin" />
                 <Button onAction="#handleLogout" style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
@@ -48,17 +48,17 @@
                                         <Label style="-fx-font-weight: bold;" text="Jenis Hidangan:" />
                                         <HBox spacing="12.0">
                                             <children>
-                                                <RadioButton fx:id="rbMakanan" selected="true" text="Makanan">
+                                                <RadioButton fx:id="rbMakanan" onAction="#handlePilihJenis" selected="true" text="Makanan">
                                                     <toggleGroup>
                                                         <ToggleGroup fx:id="tgJenisMenu" />
                                                     </toggleGroup>
                                                 </RadioButton>
-                                                <RadioButton fx:id="rbMinuman" text="Minuman" toggleGroup="$tgJenisMenu" />
-                                                <RadioButton fx:id="rbDessert" text="Dessert" toggleGroup="$tgJenisMenu" />
+                                                <RadioButton fx:id="rbMinuman" onAction="#handlePilihJenis" text="Minuman" toggleGroup="$tgJenisMenu" />
+                                                <RadioButton fx:id="rbDessert" onAction="#handlePilihJenis" text="Dessert" toggleGroup="$tgJenisMenu" />
                                             </children>
                                         </HBox>
                                         <Label style="-fx-font-weight: bold;" text="Nama Menu:" />
-                                        <TextField fx:id="tfNamaMenu" promptText="Contoh: Ayam Bakar Madu" />
+                                        <TextField fx:id="tfNamaMenu" onAction="#handleSimpanMenu" promptText="Contoh: Ayam Bakar Madu" />
                                         <Label fx:id="lblErrNama" style="-fx-text-fill: #DC2626; -fx-font-size: 11px;" text="" />
                                         <Label style="-fx-font-weight: bold;" text="Kategori Sajian:" />
                                         <ComboBox fx:id="cbKategoriSajian" maxWidth="1.7976931348623157E308" promptText="Pilih Kategori Sajian" />
@@ -73,7 +73,7 @@
                                                 </VBox>
                                                 <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                                                     <children>
-                                                        <Label style="-fx-font-weight: bold;" text="Varian / Suhu:" />
+                                                        <Label fx:id="lblVarian" style="-fx-font-weight: bold;" text="Varian / Opsi:" />
                                                         <TextField fx:id="tfVarianMenu" promptText="Dingin / Panas / Pedas" />
                                                     </children>
                                                 </VBox>
@@ -96,7 +96,7 @@
                                 <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-padding: 14;" HBox.hgrow="ALWAYS">
                                     <children>
                                         <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Daftar Menu Restoran (Double-Click untuk Detail)" />
-                                        <TextField fx:id="tfCariMenu" onKeyReleased="#handleFilterMenu" promptText="Ketik nama atau kategori menu untuk filter langsung (KeyEvent)..." />
+                                        <TextField fx:id="tfCariMenu" onKeyReleased="#handleFilterMenu" promptText="Ketik nama atau kategori menu untuk filter langsung..." />
                                         <ListView fx:id="lvDaftarMenu" onMouseClicked="#handleDoubleClickMenu" VBox.vgrow="ALWAYS" />
                                         <HBox spacing="10.0">
                                             <children>
@@ -121,11 +121,10 @@
                                     <children>
                                         <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Tambah Data Pelanggan" />
                                         <Label style="-fx-font-weight: bold;" text="ID Pelanggan:" />
-                                        <TextField fx:id="tfIdPelanggan" promptText="Contoh: PLG-01" />
+                                        <TextField fx:id="tfIdPelanggan" promptText="Contoh: PLG-02" />
                                         <Label style="-fx-font-weight: bold;" text="Nama Lengkap:" />
-                                        <TextField fx:id="tfNamaPelanggan" promptText="Contoh: Akbar Rido Novanda" />
-                                        <Label style="-fx-font-weight: bold;" text="Nomor Meja / Telepon:" />
-                                        <TextField fx:id="tfKontakPelanggan" onKeyPressed="#handleEnterPelanggan" promptText="Contoh: Meja 05 / 0812xxxx" />
+                                        <TextField fx:id="tfNamaPelanggan" onAction="#handleTambahPelanggan" promptText="Contoh: Vidia Zahra Atikah" />
+                                        <Label fx:id="lblErrPelanggan" style="-fx-text-fill: #DC2626; -fx-font-size: 11px;" text="" />
                                         <Button onAction="#handleTambahPelanggan" style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan Pelanggan" />
                                     </children>
                                 </VBox>
@@ -167,7 +166,7 @@
                                             </children>
                                         </VBox>
                                         <Button onAction="#handleProsesPesanan" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold;" text="Proses Pesanan &amp; Catat Log" />
-                                        <Button onAction="#handleSimpanBiner" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan State (.dat)" />
+                                        <Button onAction="#handleSimpanData" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan State (.dat)" />
                                     </children>
                                 </HBox>
                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Riwayat Log Transaksi Restoran (log_transaksi_resto.txt):" />

@@ -1,5 +1,9 @@
-package com.mycompany.smartresto;
+package com.mycompany.smartresto.model;
 
+import com.mycompany.smartresto.model.DapatDinilai;
+import com.mycompany.smartresto.model.DapatDipesan;
+import com.mycompany.smartresto.model.Pelanggan;
+import com.mycompany.smartresto.model.MenuResto;
 import java.io.FileWriter;
 import java.io.IOException;
 

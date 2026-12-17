@@ -1,4 +1,6 @@
-package com.mycompany.smartresto;
+package com.mycompany.smartresto.model;
+
+import com.mycompany.smartresto.model.MenuResto;
 
 public class Makanan extends MenuResto implements DapatDipesan, DapatDinilai {
     private boolean pedas;

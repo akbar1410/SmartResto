@@ -1,4 +1,4 @@
-package com.mycompany.smartresto;
+package com.mycompany.smartresto.model;
 
 public interface DapatDipesan {
     void prosesPesanan();
